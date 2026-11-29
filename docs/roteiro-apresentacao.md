@@ -17,14 +17,14 @@ Os tempos abaixo são **metas**, não medições: ainda não houve ensaio cronom
 ## Antes de começar (5 minutos antes)
 
 - [ ] `curl https://tp-gerencia-config.onrender.com/health` para acordar o Render (cold start de até ~1 min).
-- [ ] Abas abertas: [execução verde da tag `v0.1.2`](https://github.com/GuilhermeVieira05/tp-gerencia-config/actions/runs/45093771847) · [execução vermelha, PR #15](https://github.com/GuilhermeVieira05/tp-gerencia-config/actions/runs/45093573497) · [Releases](https://github.com/GuilhermeVieira05/tp-gerencia-config/releases) · [Settings → Branches](https://github.com/GuilhermeVieira05/tp-gerencia-config/settings/branches) (só o dono) ou `docs/evidencias/protecao-main.png`.
+- [ ] Abas abertas: [execução verde da tag `v1.0.0`](https://github.com/GuilhermeVieira05/tp-gerencia-config/actions/runs/45300947292) · [execução vermelha, PR #15](https://github.com/GuilhermeVieira05/tp-gerencia-config/actions/runs/45093573497) · [Releases](https://github.com/GuilhermeVieira05/tp-gerencia-config/releases) · [Settings → Branches](https://github.com/GuilhermeVieira05/tp-gerencia-config/settings/branches) (só o dono) ou `docs/evidencias/protecao-main.png`.
 - [ ] Docker Desktop aberto e `npm ci` feito, para o plano B.
 
 ## Demonstração (slide 7)
 
-1. **Verde:** abrir a execução da tag `v0.1.2`; mostrar as três etapas verdes e, no log do Lançamento, os IDs "testada na Aceitação" e "carregada no Lançamento" iguais.
+1. **Verde:** abrir a execução da tag `v1.0.0`; mostrar as três etapas verdes e, no log do Lançamento, os IDs "testada na Aceitação" e "carregada no Lançamento" iguais.
 2. **Vermelha:** abrir o PR #15 (**um PR, não a `main`**): Commit ❌, Aceitação e Lançamento *skipped*.
-3. **No ar:** `curl .../health` no Render. **Confira antes:** se a resposta trouxer `"version":"1.0.0"`, a release final está no ar e vale mostrar o campo; se vier só `{"status":"ok"}`, a produção ainda é a `v0.1.2` e não se deve prometer a versão em produção. Se a execução da tag `v1.0.0` já tiver rodado, prefira abri-la no passo 1.
+3. **No ar:** `curl .../health` no Render. A resposta esperada é `{"status":"ok","version":"1.0.0"}` (conferida em 28/11); se vier outra versão, não prometa a versão em produção.
 4. **Imagem:** `docker run` da imagem do GHCR, se houver rede.
 
 **Plano B** (CI ou rede fora): execuções já concluídas nas abas acima e `./scripts/demo-local.sh`, que repete a Aceitação localmente (imagem, contêiner, `/health`, 22 cenários). Gravação em vídeo: **não existe ainda**; se o grupo gravar, guardar fora do zip.

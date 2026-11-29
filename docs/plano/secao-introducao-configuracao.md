@@ -169,7 +169,7 @@ Exemplos do histórico: `feat: camada de dominio (tarefas) com testes unitarios 
 
 ### 3.4 Pull requests
 
-- Título no mesmo padrão do commit (`<tipo>: <descrição>`). No merge por *squash* (único método para os próximos PRs; os PRs #1, #5 e #7 foram *merge commit*), o título vira a mensagem do commit na `main`, com o número do PR no final (ex.: `(#6)`).
+- Título no mesmo padrão do commit (`<tipo>: <descrição>`). No merge por *squash* (único método para os próximos PRs; os PRs #1, #5, #7 e #24 foram *merge commit*), o título vira a mensagem do commit na `main`, com o número do PR no final (ex.: `(#6)`).
 - A descrição explica o que mudou, por quê, como foi testado e se algum IC fora do Git (seção 2.4) foi alterado.
 
 ### 3.5 Tags, releases e imagens

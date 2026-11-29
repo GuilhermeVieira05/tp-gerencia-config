@@ -34,9 +34,9 @@ Verificado em 2026-11-23 no GitHub (`gh api`) e no histórico Git, sobre o commi
 | Revisão de PR | Aprovação de outro integrante; 2 aprovações do CCB para contrato, pipeline, `Dockerfile` ou baseline | **Nenhuma review registrada nos PRs #1 a #7 e #13 a #16** (11 PRs, contando os fechados sem merge #4 e #15). **O PR #18 é o primeiro com review registrada** (Rafael, aprovado, com validação local descrita na review). O portão efetivo foi o pipeline verde; as decisões de merge não ficaram registradas como aprovação do CCB. Alterações de `pipeline.yml` e `Dockerfile` (PRs #2, #3, #13, #14) entraram sem as 2 aprovações previstas |
 | Quem revisa | Rafael, por padrão | Rafael não tem commit nem PR; fez a **primeira review registrada**, no PR #18 (aprovado) |
 | Issue → PR (`Closes #N`) | Todo PR referencia uma issue | PRs #1 a #7 anteriores às issues; só o #13 tem `Closes #N`; #14, #15 e #16 não têm; a rodada de correção usa a issue #17 |
-| Estratégia de merge | *Squash* | Mista: *merge commit* nos PRs #1, #5 e #7; *squash* nos PRs #2, #3, #6, #13, #14 e #16 (PRs #4 e #15 fechados sem merge) |
+| Estratégia de merge | *Squash* | Mista: *merge commit* nos PRs #1, #5, #7 e #24; *squash* nos PRs #2, #3, #6, #13, #14, #16, #18 e #20 (PRs #4 e #15 fechados sem merge) |
 
-**Estratégia de merge:** para os próximos PRs vale **somente *squash***: um commit por PR na `main`, com `(#N)` no título. Os PRs #1, #5 e #7 permanecem como *merge commit*; o histórico não é reescrito. A restrição técnica (desabilitar *merge commit* e *rebase* em *Settings → General*) também depende do dono do repositório.
+**Estratégia de merge:** para os próximos PRs vale **somente *squash***: um commit por PR na `main`, com `(#N)` no título. Os PRs #1, #5 e #7 permanecem como *merge commit*; o PR #24 também foi mesclado como *merge commit*, em desacordo com a regra. O histórico não é reescrito. A restrição técnica (desabilitar *merge commit* e *rebase* em *Settings → General*) também depende do dono do repositório.
 
 **Rastreabilidade a partir daqui:** todo PR novo cita a issue que o originou (`Closes #N`, ou `Refs #N` quando a issue deve continuar aberta). Os PRs sem vínculo listados acima não são corrigidos retroativamente; são rastreados pelo número do PR e pelo histórico de commits.
 
