@@ -1,18 +1,28 @@
 # Roteiro da apresentação (máximo 10 minutos)
 
-Os tempos abaixo são **metas**, não medições: ainda não houve ensaio cronometrado. As metas somam **9:20**, deixando cerca de 40 s de folga para troca de falante e para o cold start do Render. Quem apresenta cada parte é **sugestão** a partir dos papéis do plano (2.1); o grupo ajusta.
+Os tempos abaixo são **metas**, não medições: ainda não houve ensaio cronometrado. Eles são os mesmos que aparecem no canto de cada slide. As metas somam **9:20**, o que deixa cerca de 40 s de folga para troca de falante e para o cold start do Render.
 
-| Meta | Slide | Conteúdo | Sugestão de quem fala |
+Divisão definida pelo grupo, com três regras: cada slide tem **um apresentador só**, cada pessoa fala **uma vez, num bloco seguido**, e cada pessoa fala da parte que fez.
+
+| Meta | Slides | Conteúdo | Quem fala |
 |---|---|---|---|
-| 0:00–0:40 | 2 | Projeto, stack, 12 arquivos, 36 funções, 194 testes | Marcos |
+| 0:00–0:40 | 1–2 | Abertura; projeto, stack, 12 arquivos, 36 funções, 194 testes | Marcos |
 | 0:40–2:00 | 3 | Plano: ICs, SemVer, tags, baselines, rastreabilidade | Gabriela |
 | 2:00–2:40 | 4 | Fluxo de mudança e CCB: **definido × praticado** (sem reviews até o #18; proteção ativa desde 23/11) | Rafael |
-| 2:40–3:20 | 5 | Tecnologias | Carlos |
-| 3:20–4:50 | 6 | Pipeline: Commit → Aceitação → Lançamento; entrega × implantação contínua; artefato único | Bernardo |
-| 4:50–7:20 | 7 | Demonstração (abaixo) | Bernardo e Mateus |
-| 7:20–8:00 | 8 | Release, rollback, backup, auditorias | Rafael |
-| 8:00–8:50 | 9 | Lições aprendidas (uma lição por pessoa) | todos |
-| 8:50–9:20 | 10 | Fechamento e perguntas | Guilherme |
+| 2:40–3:20 | 5 | Tecnologias e os 3 níveis de teste | Carlos |
+| 3:20–4:50 | 6 | Pipeline: Commit → Aceitação → Lançamento; entrega × implantação contínua; artefato único | Guilherme |
+| 4:50–8:00 | 7–8 | Demonstração (abaixo); release, rollback, backup e auditorias | Bernardo |
+| 8:00–9:20 | 9–10 | Lições aprendidas; fechamento e perguntas | Mateus |
+
+## O que cada um fala
+
+- **Marcos (slides 1–2, 40 s):** apresenta o grupo e a API de tarefas (TypeScript, Node 20, Express; dados em memória porque o foco é GC). Fala dos requisitos: 12 arquivos (mín. 10), 36 funções (mín. 20) e 194 testes, contados pela AST com `scripts/contar-requisitos.js`. Arquitetura em duas camadas: domínio e HTTP.
+- **Gabriela (slide 3, 1:20):** 18 ICs mais os itens derivados (imagem e Release). SemVer com a versão só no `package.json`, e a tag anotada `vX.Y.Z` como baseline. Conventional Commits e branches `autor/assunto`. Rastreabilidade: issue → branch → PR → commit → tag → imagem `:X.Y.Z` → Release → Render. Baselines `v0.1.0` a `v0.1.2` e `v1.0.0`.
+- **Rafael (slide 4, 40 s):** fluxo de mudança e CCB (quórum 3, o autor não vota, 2 aprovações para contrato, pipeline, Dockerfile ou baseline). Admitir o desvio: sem review registrada até o PR #18, que teve a primeira review (dele), e proteção da `main` só desde 23/11.
+- **Carlos (slide 5, 40 s):** o porquê de cada tecnologia (lockfile → build reproduzível, Actions junto do código, Docker multi-stage) e os 3 níveis de teste: unidade (117), integração (55) e aceitação (22).
+- **Guilherme (slide 6, 1:30):** quando cada etapa roda (push e PR: Commit + Aceitação; tag: as três), `needs` bloqueando as seguintes, e o que cada etapa faz. A imagem é construída uma vez na Aceitação e o Lançamento confere o ID. A tag é a decisão humana (entrega contínua).
+- **Bernardo (slides 7–8, 3:10):** a demonstração abaixo (cerca de 2:30) e, no slide 8, a imagem `X.Y.Z` imutável, o rollback pela imagem anterior do GHCR, o backup com recuperação testada e as 3 auditorias, corrigidas no PR #18.
+- **Mateus (slides 9–10, 1:20):** as três lições (re-run do Lançamento → idempotência; imagem testada ≠ publicada → artefato único; plano × prática → auditoria). No fechamento, o resumo (CI/CD completo, 3 níveis de teste, deploy que confere a versão, release final `v1.0.0`) e a abertura para perguntas.
 
 ## Antes de começar (5 minutos antes)
 
@@ -20,7 +30,7 @@ Os tempos abaixo são **metas**, não medições: ainda não houve ensaio cronom
 - [ ] Abas abertas: [execução verde da tag `v1.0.0`](https://github.com/GuilhermeVieira05/tp-gerencia-config/actions/runs/45300947292) · [execução vermelha, PR #15](https://github.com/GuilhermeVieira05/tp-gerencia-config/actions/runs/45093573497) · [Releases](https://github.com/GuilhermeVieira05/tp-gerencia-config/releases) · [Settings → Branches](https://github.com/GuilhermeVieira05/tp-gerencia-config/settings/branches) (só o dono) ou `docs/evidencias/protecao-main.png`.
 - [ ] Docker Desktop aberto e `npm ci` feito, para o plano B.
 
-## Demonstração (slide 7)
+## Demonstração (slide 7, Bernardo)
 
 1. **Verde:** abrir a execução da tag `v1.0.0`; mostrar as três etapas verdes e, no log do Lançamento, os IDs "testada na Aceitação" e "carregada no Lançamento" iguais.
 2. **Vermelha:** abrir o PR #15 (**um PR, não a `main`**): Commit ❌, Aceitação e Lançamento *skipped*.
